@@ -1,0 +1,212 @@
+/* UI SDK's layer comes first, as Fader UI's quick start asks. */
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+
+}
+
+/*
+ * Fader UI's theme layer, pointed at this site's palette. The color names are
+ * the ones its components use (border, card, surface-2, fader-accent and so
+ * on). The motion values below are copied from Fader UI's own stylesheet, which
+ * derives them from lib/ease.ts.
+ */
+@theme inline {
+  --accordion-exit-ms: 180ms;
+  --accordion-rise: 6px;
+  --accordion-spring: linear(0, 0.01, 0.037, 0.077, 0.125, 0.179, 0.237, 0.296, 0.354, 0.412, 0.467, 0.52, 0.57, 0.616, 0.659, 0.699, 0.735, 0.767, 0.797, 0.824, 0.847, 0.868, 0.887, 0.904, 0.918, 0.931, 0.942, 0.951, 0.96, 0.967, 0.973, 0.978, 0.982, 0.986, 0.989, 0.992, 0.994, 1);
+  --accordion-spring-duration: 370ms;
+  --backdrop-exit-ms: 160ms;
+  --backdrop-ms: 250ms;
+  --dialog-offset: 16px;
+  --ease-drawer: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-fader-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-fader-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+  --ease-fader-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --popup-blur: 6px;
+  --popup-exit-ms: 140ms;
+  --popup-fade-ms: 260ms;
+  --popup-offset: 8px;
+  --popup-scale: 1;
+  --popup-spring: linear(0, 0.014, 0.05, 0.102, 0.164, 0.232, 0.303, 0.374, 0.443, 0.509, 0.571, 0.629, 0.681, 0.728, 0.771, 0.808, 0.841, 0.87, 0.895, 0.916, 0.934, 0.949, 0.961, 0.972, 0.98, 0.987, 0.992, 0.996, 1, 1.002, 1.004, 1.005, 1.006, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1);
+  --popup-spring-duration: 390ms;
+  --press-scale: 0.96;
+  --spring-glide: linear(0, 0.028, 0.095, 0.182, 0.276, 0.37, 0.458, 0.539, 0.611, 0.674, 0.729, 0.775, 0.815, 0.848, 0.876, 0.898, 0.917, 0.933, 0.946, 0.956, 0.965, 0.972, 0.977, 0.982, 0.985, 0.988, 0.991, 0.992, 0.994, 1);
+  --spring-glide-duration: 290ms;
+  --spring-layout: linear(0, 0.016, 0.057, 0.115, 0.184, 0.259, 0.336, 0.413, 0.486, 0.555, 0.619, 0.677, 0.73, 0.776, 0.816, 0.852, 0.882, 0.908, 0.929, 0.947, 0.962, 0.973, 0.983, 0.99, 0.996, 1, 1.004, 1.006, 1.007, 1.008, 1.008, 1.008, 1.008, 1.008, 1.007, 1.007, 1.006, 1.005, 1);
+  --spring-layout-duration: 380ms;
+  --spring-morph: linear(0, 0.014, 0.05, 0.102, 0.164, 0.232, 0.303, 0.374, 0.443, 0.509, 0.571, 0.629, 0.681, 0.728, 0.771, 0.808, 0.841, 0.87, 0.895, 0.916, 0.934, 0.949, 0.961, 0.972, 0.98, 0.987, 0.992, 0.996, 1, 1.002, 1.004, 1.005, 1.006, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1);
+  --spring-morph-duration: 390ms;
+  --spring-mouse: linear(0, 0.02, 0.07, 0.139, 0.219, 0.303, 0.387, 0.468, 0.543, 0.612, 0.673, 0.728, 0.776, 0.817, 0.852, 0.882, 0.907, 0.927, 0.944, 0.958, 0.969, 0.977, 0.984, 0.99, 0.994, 1);
+  --spring-mouse-duration: 250ms;
+  --spring-panel: linear(0, 0.015, 0.053, 0.107, 0.172, 0.242, 0.314, 0.387, 0.456, 0.523, 0.584, 0.641, 0.693, 0.739, 0.78, 0.816, 0.848, 0.875, 0.899, 0.919, 0.936, 0.95, 0.961, 0.971, 0.979, 0.985, 0.99, 0.994, 1);
+  --spring-panel-duration: 280ms;
+  --spring-press: linear(0, 0.029, 0.1, 0.194, 0.299, 0.404, 0.505, 0.597, 0.678, 0.748, 0.807, 0.855, 0.895, 0.926, 0.95, 0.968, 0.982, 0.992, 0.999, 1.003, 1.006, 1.007, 1.008, 1.008, 1.007, 1.007, 1.006, 1);
+  --spring-press-duration: 270ms;
+  --spring-swap: linear(0, 0.019, 0.068, 0.135, 0.213, 0.296, 0.38, 0.46, 0.536, 0.606, 0.669, 0.724, 0.774, 0.816, 0.852, 0.883, 0.909, 0.93, 0.947, 0.961, 0.973, 0.981, 0.988, 0.993, 1);
+  --spring-swap-duration: 240ms;
+  --stagger-max-ms: 150ms;
+  --stagger-ms: 30ms;
+  --switch-squash: 0;
+  --switch-stretch: 0.25;
+  --tooltip-blur: 3px;
+  --tooltip-exit-ms: 120ms;
+  --tooltip-offset: 4px;
+  --tooltip-spring: linear(0, 0.014, 0.05, 0.102, 0.164, 0.232, 0.303, 0.374, 0.443, 0.509, 0.571, 0.629, 0.681, 0.728, 0.771, 0.808, 0.841, 0.87, 0.895, 0.916, 0.934, 0.949, 0.961, 0.972, 0.98, 0.987, 0.992, 0.996, 1, 1.002, 1.004, 1.005, 1.006, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1);
+  --tooltip-spring-duration: 390ms;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--fg);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--fg);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fader-accent: var(--accent);
+  --color-fader-accent-foreground: var(--bg);
+  --color-sky: var(--sky);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--danger);
+}
+
+/* Bone is the default. Charcoal follows the system, or the visitor's pick. */
+:root {
+  --bg: #ece8df;
+  --fg: #1b1a18;
+  --muted: #68645c;
+  --line: rgb(27 26 24 / 0.14);
+  --line-strong: rgb(27 26 24 / 0.32);
+  --card: #e5e0d5;
+  --accent: #b5482a;
+  color-scheme: light;
+
+  /* Extra tones Fader UI's components ask for. They follow color-scheme. */
+  --surface-2: light-dark(#ddd7ca, #2a2826);
+  --surface-3: light-dark(#d2cbbc, #353230);
+  --sky: light-dark(#2f5d8a, #8fb4d9);
+  --success: light-dark(#4d7a3a, #9cc47f);
+  --warning: light-dark(#a8741a, #e0b25c);
+  --danger: light-dark(#b3261e, #f0705f);
+  /* Fader UI's spotlight card reads these two by name. */
+  --fader-accent: var(--accent);
+  --foreground: var(--fg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #181716;
+    --fg: #ece8df;
+    --muted: #9c978d;
+    --line: rgb(236 232 223 / 0.14);
+    --line-strong: rgb(236 232 223 / 0.32);
+    --card: #201f1d;
+    --accent: #e0714d;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="charcoal"] {
+  --bg: #181716;
+  --fg: #ece8df;
+  --muted: #9c978d;
+  --line: rgb(236 232 223 / 0.14);
+  --line-strong: rgb(236 232 223 / 0.32);
+  --card: #201f1d;
+  --accent: #e0714d;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* The theme flip draws itself as a growing circle (see lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Underline that draws in from the left on hover or focus. */
+  .draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.45s var(--ease-fader-out);
+    padding-bottom: 1px;
+  }
+  a:hover .draw,
+  a:focus-visible .draw,
+  button:hover .draw,
+  .draw:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .draw {
+    transition: none;
+  }
+}
